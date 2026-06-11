@@ -1,22 +1,41 @@
 {
   "expo": {
-    "name": "flight-passby-widget",
+    "name": "Flight PassBy",
     "slug": "flight-passby-widget",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "flightpassbywidget",
+    "scheme": "flightpassby",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.flightpassby.app",
+      "appleTeamId": "YOUR_APPLE_TEAM_ID",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Flight PassBy uses your location to detect aircraft flying near you.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Flight PassBy uses background location to notify you when aircraft pass overhead.",
+        "UIBackgroundModes": ["location", "fetch", "processing"]
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": ["group.com.flightpassby.app"]
+      }
     },
     "android": {
+      "package": "com.flightpassby.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B1220",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "POST_NOTIFICATIONS",
+        "RECEIVE_BOOT_COMPLETED",
+        "WAKE_LOCK"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -25,18 +44,65 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "expo-dev-client",
       "expo-router",
       [
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#0B1220"
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Flight PassBy uses background location to notify you when aircraft pass overhead.",
+          "locationWhenInUsePermission": "Flight PassBy uses your location to detect aircraft flying near you.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#38BDF8",
+          "defaultChannel": "flyby",
+          "sounds": []
+        }
+      ],
+      "expo-background-task",
+      "@bacons/apple-targets",
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "Flight",
+              "label": "Nearest Flight",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "maxWidth": "360dp",
+              "maxHeight": "180dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "description": "Shows the nearest aircraft overhead",
+              "updatePeriodMillis": 900000
+            }
+          ]
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "flight-passby-widget"
+      }
     }
   }
 }
